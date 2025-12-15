@@ -1,0 +1,24 @@
+<p>
+  <strong>Employee:</strong>
+  <%= attendance.employee.name %>
+</p>
+
+<p>
+  <strong>Date:</strong>
+  <%= attendance.date %>
+</p>
+
+<p>
+  <strong>Check in:</strong>
+  <%= attendance.check_in.strftime("%I:%M %p") %>
+</p>
+
+<p>
+  <strong>Check out:</strong>
+  <%= attendance.check_out.strftime("%I:%M %p") %>
+</p>
+
+<p>
+  <strong>Working hours:</strong>
+  <%= attendance.working_hours %> hours
+</p>

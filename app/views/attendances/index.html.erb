@@ -1,0 +1,34 @@
+<h1 class="mb-4">Attendances</h1>
+
+<table class="table table-striped table-hover">
+  <thead class="table-dark">
+    <tr>
+      <th>Employee</th>
+      <th>Date</th>
+      <th>Check In</th>
+      <th>Check Out</th>
+      <th>Working Hours</th>
+      <th></th>
+    </tr>
+  </thead>
+
+  <tbody>
+    <% @attendances.each do |att| %>
+      <tr>
+        <td><%= att.employee.name %></td>
+        <td><%= att.date %></td>
+        <td><%= att.check_in&.strftime("%I:%M %p") || "—" %> </td>
+        <td><%= att.check_out&.strftime("%I:%M %p") || "—" %></td>
+        <td><%= att.working_hours %> hours</td>
+        <td>
+          <%= link_to "Show", attendance_path(att), class: "btn btn-sm btn-primary" %>
+        </td>
+      </tr>
+    <% end %>
+  </tbody>
+</table>
+<div class="text-end mt-3">
+  <%= link_to "New Attendance", new_attendance_path, class: "btn btn-success" %>
+</div>
+
+

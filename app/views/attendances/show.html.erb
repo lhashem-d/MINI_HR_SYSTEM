@@ -1,0 +1,30 @@
+
+<div class="card p-4 shadow-sm">
+
+  <h3 class="mb-4">Attendance Details</h3>
+
+  <p><strong>Employee:</strong> <%= @attendance.employee.name %></p>
+
+  <p><strong>Date:</strong> <%= @attendance.date %></p>
+
+  <p><strong>Check in:</strong> <%= @attendance.check_in&.strftime("%I:%M %p") ||"—" %></p>
+
+  <p><strong>Check out:</strong> <%= @attendance.check_out&.strftime("%I:%M %p")||"—" %></p>
+
+  <p><strong>Working hours:</strong> <%= @attendance.working_hours %> hours</p>
+
+  <hr>
+
+  <div class="d-flex gap-2">
+
+    <%= link_to "Edit", edit_attendance_path(@attendance), class: "btn btn-warning" %>
+
+    <%= link_to "Back", attendances_path, class: "btn btn-secondary" %>
+
+    <%= button_to "Delete", @attendance, method: :delete,
+          data: { confirm: "Are you sure?" },
+          class: "btn btn-danger" %>
+
+  </div>
+
+</div>

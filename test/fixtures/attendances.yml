@@ -1,0 +1,13 @@
+# Read about fixtures at https://api.rubyonrails.org/classes/ActiveRecord/FixtureSet.html
+
+one:
+  employee: one
+  date: 2025-11-30
+  check_in: 2025-11-30 17:54:05
+  check_out: 2025-11-30 17:54:05
+
+two:
+  employee: two
+  date: 2025-11-30
+  check_in: 2025-11-30 17:54:05
+  check_out: 2025-11-30 17:54:05

@@ -1,0 +1,38 @@
+<%= form_with(model: @attendance) do |form| %>
+
+  <% if @attendance.errors.any? %>
+    <div class="alert alert-danger">
+      <h5><%= pluralize(@attendance.errors.count, "error") %> prevented this record from being saved:</h5>
+      <ul>
+        <% @attendance.errors.full_messages.each do |msg| %>
+          <li><%= msg %></li>
+        <% end %>
+      </ul>
+    </div>
+  <% end %>
+
+  <div>
+    <%= form.label :employee_id, "Employee" %>
+    <%= form.collection_select :employee_id, Employee.all, :id, :name, include_blank: "Select an employee" %>
+  </div>
+
+  <div>
+    <%= form.label :date %>
+    <%= form.date_field :date %>
+  </div>
+
+  <div>
+    <%= form.label :check_in %>
+    <%= form.time_field :check_in %>
+  </div>
+
+  <div>
+    <%= form.label :check_out %>
+    <%= form.time_field :check_out %>
+  </div>
+
+  <div>
+    <%= form.submit %>
+  </div>
+
+<% end %>
