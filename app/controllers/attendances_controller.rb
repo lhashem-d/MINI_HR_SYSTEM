@@ -32,19 +32,25 @@ class AttendancesController < ApplicationController
         format.json { render json: @attendance.errors, status: :unprocessable_entity }
       end
     end
+  
   end
 
   # PATCH/PUT /attendances/1 or /attendances/1.json
   def update
+    
     respond_to do |format|
       if @attendance.update(attendance_params)
         format.html { redirect_to @attendance, notice: "Attendance was successfully updated.", status: :see_other }
         format.json { render :show, status: :ok, location: @attendance }
+      
       else
         format.html { render :edit, status: :unprocessable_entity }
         format.json { render json: @attendance.errors, status: :unprocessable_entity }
+      
       end
+    
     end
+  
   end
 
   # DELETE /attendances/1 or /attendances/1.json
@@ -67,4 +73,5 @@ class AttendancesController < ApplicationController
     def attendance_params
       params.expect(attendance: [ :employee_id, :date, :check_in, :check_out ])
     end
-end
+
+  end

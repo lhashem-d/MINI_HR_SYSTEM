@@ -15,7 +15,7 @@ class DepartmentsController < ApplicationController
     @department = Department.new
   end
 
-  # GET /departments/1/edit
+
   def edit
   end
 

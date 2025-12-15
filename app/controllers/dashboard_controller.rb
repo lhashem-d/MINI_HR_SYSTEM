@@ -17,4 +17,5 @@ class DashboardController < ApplicationController
     @first_checkin = Attendance.where(date: today).order(:check_in).first
     @last_checkout = Attendance.where(date: today).where.not(check_out: nil).order(check_out: :desc).first
   end
+
 end
